@@ -1,13 +1,12 @@
 <?php
 /**
-*
-* newspage [Turkish]
-*
-* @package language
-* @version $Id$
-* @license http://opensource.org/licenses/gpl-license.php GNU Public License
-*
-*/
+ * Post Love extension for the phpBB Forum Software package.
+ *
+ * @copyright (c) 2015 Stanislav Atanasov
+ * @copyright (c) 2026 Avathar.be
+ * @license GNU General Public License, version 2 (GPL-2.0)
+ */
+
 if (!defined('IN_PHPBB'))
 {
 	exit;
@@ -17,45 +16,65 @@ if (empty($lang) || !is_array($lang))
 	$lang = array();
 }
 $lang = array_merge($lang, array(
-	'POSTLOVE_USER_LIKES'	=> 'Kullanıcının beğenileri',
-	'POSTLOVE_USER_LIKED'	=> 'Kullanıcının beğendikleri',
+	'POSTLOVE_USER_LIKES'	=> 'Verilen beğeniler',
+	'POSTLOVE_USER_LIKED'	=> 'Alınan beğeniler',
 	'NOTIFICATION_POSTLOVE_ADD'	=> '%s paylaşımınızı <b>beğendi</b>:',
 	'NOTIFICATION_TYPE_POST_LOVE'	=> 'Beğenilen paylaşımlar.',
 
 	// Ver 1.1
-	'LIKE_LINE'	=> '%1$s - %2$s , %3$s tarafından "%5$s" başlığında yapılan "%4$s" paylaşımını <b>beğendi</b>',
+	'LOVELIST_LIKED'	=> 'beğendi',
+	'LOVELIST_POST_OF'	=> ' kullanıcısının gönderisini',
+	'LOVELIST_IN_TOPIC'	=> 'başlığında',
 	'POSTLOVE_LIST'	=> 'Beğeniler',
 	'POSTLOVE_LIST_VIEW'	=> 'Bütün beğeni eylemlerini listele',
 
 	// Ver 2.0
-	'CLICK_TO_LIKE' 	=> 'click to like this post',
-	'CLICK_TO_UNLIKE'   => 'click to unlike this post',
-	'LOGIN_TO_LIKE_POST' => 'login to like this post',
-	'CANT_LIKE_OWN_POST' => 'sorry, you cant like your own post',
-	'POST_OF_THE_DAY'	=> 'Most liked posts',
-	'POST_LIKES'		=> 'Liked',
-	'POSTED_AT'			=> 'Posted',
-	'LIKED_BY'			=> 'post liked by: ',
-	'POSTED_BY'			=> 'Author',
+	'CLICK_TO_LIKE' 	=> 'bu gönderiyi beğenmek için tıklayın',
+	'CLICK_TO_UNLIKE'   => 'beğeniyi kaldırmak için tıklayın',
+	'LOGIN_TO_LIKE_POST' => 'bu gönderiyi beğenmek için giriş yapın',
+	'NO_PERMISSION_TO_LIKE_POST' => 'bu gönderiyi beğenme izniniz yok',
+	'CANT_LIKE_OWN_POST' => 'kendi gönderinizi beğenemezsiniz',
+	'POST_OF_THE_DAY'	=> 'En çok beğenilen gönderiler',
+	'POST_LIKES'		=> 'Beğenildi',
+	'POSTED_AT'			=> 'Gönderildi',
+	'LIKED_BY'			=> 'gönderiyi beğenenler: ',
+	'TOTAL_LIKES_IN_TOPIC'	=> 'Bu başlıktaki toplam beğeni sayısı',
+	'POSTED_BY'			=> 'Yazar',
 	'LIKES_TODAY'   	=> array(
-		1	=> 'Once today',
-		2	=> '%d times today',
+		1	=> 'Bugün bir kez',
+		2	=> 'Bugün %d kez',
 	),
 	'LIKES_THIS_WEEK'   	=> array(
-		1	=> 'Once this week',
-		2	=> '%d times this week',
+		1	=> 'Bu hafta bir kez',
+		2	=> 'Bu hafta %d kez',
 	),
 	'LIKES_THIS_MONTH'  	 => array(
-		1	=> 'Once this month',
-		2	=> '%d times this month',
+		1	=> 'Bu ay bir kez',
+		2	=> 'Bu ay %d kez',
 	),
 	'LIKES_THIS_YEAR'   	=> array(
-		1	=> 'Once this year',
-		2	=> '%d times this year',
+		1	=> 'Bu yıl bir kez',
+		2	=> 'Bu yıl %d kez',
 	),
 	'LIKES_EVER'	   => array(
-		1	=> 'Once in total',
-		2	=> '%d times in total',
+		1	=> 'Toplamda bir kez',
+		2	=> 'Toplamda %d kez',
 	),
-	'POSTLOVE_HIDE' 			=> 'Hide Like icons and summaries'
+	'POSTLOVE_HIDE' 			=> 'Beğeni düğmesini gizle',
+	'POSTLOVE_HIDE_EXPLAIN'	=> 'Her gönderideki beğeni düğmesini gizler. Profilinizdeki "Beğeniler" bağlantısı, konu listesindeki beğeni sayısı ve en çok beğenilen gönderiler panelleri aşağıda ayrı olarak ayarlanır.',
+	'POSTLOVE_HIDE_PROFILE'	=> '"Beğeniler" bağlantınızı ve sayaçlarınızı gizle',
+	'POSTLOVE_HIDE_PROFILE_EXPLAIN'	=> 'Kendi profilinizdeki "Beğeniler" bağlantısını ve gönderilerinizde gösterilen verilen/alınan beğeni sayılarını gizler. Beğeni düğmesini etkilemez.',
+	'POSTLOVE_HIDE_TOPICS'	=> 'Konu listesindeki beğeni sayısını gizle',
+	'POSTLOVE_HIDE_TOPICS_EXPLAIN'	=> 'Konu listesinde her konunun yanında gösterilen beğeni sayısını gizler. Gönderilerdeki beğeni düğmesini etkilemez.',
+	'POSTLOVE_HIDE_SUM'	=> 'En çok beğenilen gönderiler panellerini gizle',
+	'POSTLOVE_HIDE_SUM_EXPLAIN'	=> 'En çok beğenilen gönderiler panellerini forum ana sayfasından ve forumlardan gizler. Gönderilerdeki beğeni düğmesini etkilemez.',
+	'ACL_U_POSTLOVE'			=> 'Post Love: Gönderileri beğenebilir',
+	'ACL_U_POSTLOVE_SUMMARY'	=> 'Post Love: En çok beğenilen gönderi özetini görebilir',
+
+	// Ver 2.1 — is_enableable() hata mesajları
+	'POSTLOVE_PHP_VERSION_FAIL'		=> 'Bu eklenti PHP %1$s veya üstünü gerektirir. Şu anda PHP %2$s kullanıyorsunuz.',
+	'POSTLOVE_PHPBB_VERSION_FAIL'	=> 'Bu eklenti phpBB %1$s veya üstünü gerektirir. Şu anda phpBB %2$s kullanıyorsunuz.',
+
+	'POSTLOVE_PAGE_TITLE'			=> 'Post Love',
+	'NO_ACTIONS_FOUND'				=> 'Hiçbir beğeni bulunamadı.',
 ));

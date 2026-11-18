@@ -1,23 +1,23 @@
 <?php
 /**
-*
-* Post Love extension for the phpBB Forum Software package.
-*
-* @copyright (c) 2018 v12mike
-* @license GNU General Public License, version 2 (GPL-2.0)
-*
-*/
-namespace anavaro\postlove\migrations;
+ * Post Love extension for the phpBB Forum Software package.
+ *
+ * @copyright (c) 2018 v12mike
+ * @copyright (c) 2026 Avathar.be
+ * @license GNU General Public License, version 2 (GPL-2.0)
+ */
+
+namespace avathar\postlove\migrations;
 
 /**
-* Primary migration
+* Drops the legacy timestamp column after data migration to liketime.
 */
-class release_2_0_0_drop_timestamp extends \phpbb\db\migration\profilefield_base_migration
+class release_2_0_0_drop_timestamp extends \phpbb\db\migration\migration
 {
-	static public function depends_on()
+	public static function depends_on()
 	{
 		return array(
-			'\anavaro\postlove\migrations\release_2_0_0',
+			'\avathar\postlove\migrations\release_2_0_0',
 		);
 	}
 

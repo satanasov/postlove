@@ -1,25 +1,24 @@
 <?php
 /**
-*
-* Post Love extension for the phpBB Forum Software package.
-*
-* @copyright (c) 2016 v12mike
-* @license GNU General Public License, version 2 (GPL-2.0)
-*
-*/
+ * Post Love extension for the phpBB Forum Software package.
+ *
+ * @copyright (c) 2016 v12mike
+ * @copyright (c) 2026 Avathar.be
+ * @license GNU General Public License, version 2 (GPL-2.0)
+ */
 
-namespace anavaro\postlove\migrations;
+namespace avathar\postlove\migrations;
 
 /**
-* Primary migration
+* Adds the postlove_show_button config entry for button display mode.
 */
 
 class release_1_2_0 extends \phpbb\db\migration\migration
 {
-	static public function depends_on()
+	public static function depends_on()
 	{
 		return array(
-			'\anavaro\postlove\migrations\release_1_1_0',
+			'\avathar\postlove\migrations\release_1_1_0',
 		);
 	}
 
@@ -40,21 +39,10 @@ class release_1_2_0 extends \phpbb\db\migration\migration
 		);
 	}
 
-
-	public function revert_data()
-	{
-		return array(
-			array('config.remove', array('postlove_index_most_liked_today')),
-			array('config.remove', array('postlove_index_most_liked_this_week')),
-			array('config.remove', array('postlove_index_most_liked_this_month')),
-			array('config.remove', array('postlove_index_most_liked_this_year')),
-			array('config.remove', array('postlove_index_most_liked_ever')),
-			array('config.remove', array('postlove_forum_most_liked_today')),
-			array('config.remove', array('postlove_forum_most_liked_this_week')),
-			array('config.remove', array('postlove_forum_most_liked_this_month')),
-			array('config.remove', array('postlove_forum_most_liked_this_year')),
-			array('config.remove', array('postlove_forum_most_liked_ever')),
-			array('config.remove', array('postlove_summary_query_cache_seconds')),
-		);
-	}
+	// No revert_data(): the migrator already reverses update_data() on purge
+	// (\phpbb\db\migrator::revert() merges helper::reverse_update_data() with
+	// whatever revert_data() returns), so every key added above is removed
+	// automatically. The explicit list that used to live here duplicated those
+	// ten removals and added an eleventh for postlove_summary_query_cache_seconds,
+	// a key no migration has ever added.
 }

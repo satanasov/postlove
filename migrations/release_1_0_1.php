@@ -1,25 +1,24 @@
 <?php
 /**
-*
-* Post Love extension for the phpBB Forum Software package.
-*
-* @copyright (c) 2014 Lucifer <http://www.anavaro.com>
-* @license GNU General Public License, version 2 (GPL-2.0)
-*
-*/
+ * Post Love extension for the phpBB Forum Software package.
+ *
+ * @copyright (c) 2014 Stanislav Atanasov
+ * @copyright (c) 2026 Avathar.be
+ * @license GNU General Public License, version 2 (GPL-2.0)
+ */
 
-namespace anavaro\postlove\migrations;
+namespace avathar\postlove\migrations;
 
 /**
-* Primary migration
+* Adds the postlove_show_likes and postlove_show_liked config entries.
 */
 
 class release_1_0_1 extends \phpbb\db\migration\migration
 {
-	static public function depends_on()
+	public static function depends_on()
 	{
 		return array(
-			'\anavaro\postlove\migrations\release_1_0_0',
+			'\avathar\postlove\migrations\release_1_0_0',
 		);
 	}
 

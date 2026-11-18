@@ -1,23 +1,23 @@
 <?php
 /**
-*
-* Post Love extension for the phpBB Forum Software package.
-*
-* @copyright (c) 2016 v12mike
-* @license GNU General Public License, version 2 (GPL-2.0)
-*
-*/
-namespace anavaro\postlove\migrations;
+ * Post Love extension for the phpBB Forum Software package.
+ *
+ * @copyright (c) 2016 v12mike
+ * @copyright (c) 2026 Avathar.be
+ * @license GNU General Public License, version 2 (GPL-2.0)
+ */
+
+namespace avathar\postlove\migrations;
 
 /**
-* Primary migration
+* Creates the pf_postlove_hide custom profile field (user opt-out).
 */
 class release_1_2_0_create_cpf extends \phpbb\db\migration\profilefield_base_migration
 {
-	static public function depends_on()
+	public static function depends_on()
 	{
 		return array(
-			'\anavaro\postlove\migrations\release_1_2_0',
+			'\avathar\postlove\migrations\release_1_2_0',
 		);
 	}
 	public function update_data()
@@ -27,17 +27,13 @@ class release_1_2_0_create_cpf extends \phpbb\db\migration\profilefield_base_mig
 		);
 	}
 	protected $profilefield_name = 'postlove_hide';
-	protected $profilefield_database_type = array('UINT:2');
+	protected $profilefield_database_type = array('UINT:2', 0);
 	protected $profilefield_data = array(
 		'field_name'            => 'postlove_hide',
 		'field_type'			=> 'profilefields.type.bool',
 		'field_ident'           => 'postlove_hide',
 		'field_length'          => '2',
-		//'field_minlen'		=> 0,
-		//'field_maxlen'		=> 0,
-		//'field_novalue'		=> 1,
 		'field_default_value'	=> 0,
-		//'field_validation'	=> '',
 		'field_required'		=> 0,
 		'field_show_novalue'	=> 0,
 		'field_show_on_reg'		=> 0,

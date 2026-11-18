@@ -1,53 +1,46 @@
 <?php
 /**
-*
-* @package Zebra Enhance Extension
-* @copyright (c) 2014 Lucifer
-* @license http://opensource.org/licenses/gpl-2.0.php GNU General Public License v2
-*
-*/
+ * Post Love extension for the phpBB Forum Software package.
+ *
+ * @copyright (c) 2014 Stanislav Atanasov
+ * @copyright (c) 2026 Avathar.be
+ * @license GNU General Public License, version 2 (GPL-2.0)
+ */
 
-namespace anavaro\postlove\controller;
+namespace avathar\postlove\controller;
 
 use Symfony\Component\DependencyInjection\Container;
 
 /**
-* Admin controller
-*/
+ * Notification helper for like/unlike events.
+ *
+ * Creates phpBB notifications when a post is liked and removes them
+ * when the like is undone. Self-likes (liker == poster) are silently
+ * ignored to avoid notifying users about their own actions.
+ */
 class notifyhelper
 {
-	/**
-	* Constructor
-	*
-	* @param \phpbb\config\config $config                      Config object
-	* @param \phpbb\db\driver\driver $db                       Database object
-	* @param \phpbb\request\request $request                   Request object
-	* @param \phpbb\template\template $template                Template object
-	* @param \phpbb\user $user                                 User object
-	* @param Container $phpbb_container
-	* @param string $root_path                                 phpBB root path
-	* @param string $php_ext                                   phpEx
-	* @access public
-	*/
-	public function __construct(\phpbb\config\config $config, \phpbb\db\driver\driver_interface $db, \phpbb\request\request $request, \phpbb\template\template $template, \phpbb\user $user, Container $phpbb_container, $root_path, $php_ext)
+	protected Container $phpbb_container;
+	protected \phpbb\db\driver\driver_interface $db;
+	protected string $likes_table;
+
+	public function __construct(Container $phpbb_container, \phpbb\db\driver\driver_interface $db, $likes_table)
 	{
-		$this->config = $config;
-		$this->db = $db;
-		$this->request = $request;
-		$this->template = $template;
-		$this->user = $user;
 		$this->phpbb_container = $phpbb_container;
-		$this->root_path = $root_path;
-		$this->php_ext = $php_ext;
+		$this->db = $db;
+		$this->likes_table = $likes_table;
 	}
 
 	/**
-	* Main notification function
-	* @param type			Type of notification (add/confirm)
-	* @param post_id		Post ID
-	* @param poster_user	User to notify
-	* @param liker_user	User that trigered the action
-	*/
+	 * Create or remove a like notification.
+	 *
+	 * @param string $type         'add' to create a notification, 'remove' to delete it
+	 * @param int    $topic_id     Topic containing the liked post
+	 * @param int    $post_id      The liked post ID
+	 * @param string $post_subject Subject of the liked post (shown in notification)
+	 * @param int    $poster_user  User ID of the post author (notification recipient)
+	 * @param int    $liker_user   User ID who liked/unliked the post
+	 */
 	public function notify($type, $topic_id, $post_id, $post_subject, $poster_user, $liker_user)
 	{
 		$notification_data = array(
@@ -58,18 +51,30 @@ class notifyhelper
 			'requester_id'	=> (int) $liker_user,
 		);
 
-		//$this->test($notification_data);
 		$phpbb_notifications = $this->phpbb_container->get('notification_manager');
 		if ($notification_data['requester_id'] != $notification_data['user_id'])
 		{
 			switch ($type)
 			{
 				case 'add':
-					$phpbb_notifications->add_notifications('notification.type.postlove', $notification_data);
+					$phpbb_notifications->add_notifications('avathar.postlove.notification.type.postlove', $notification_data);
 				break;
 				case 'remove':
-					$notifications = $phpbb_notifications->get_item_type_class('notification.type.postlove');
-					$phpbb_notifications->delete_notifications('notification.type.postlove', $notifications->get_item_id($notification_data));
+					// phpBB dedupes notifications to one per post, owned by whoever liked
+					// first; delete it only once no likes remain, without parent-id scoping.
+					$notifications = $phpbb_notifications->get_item_type_class('avathar.postlove.notification.type.postlove');
+					$sql = 'SELECT COUNT(*) as remaining FROM ' . $this->likes_table . ' WHERE post_id = ' . (int) $notification_data['post_id'];
+					$result = $this->db->sql_query($sql);
+					$remaining = (int) $this->db->sql_fetchfield('remaining');
+					$this->db->sql_freeresult($result);
+
+					if ($remaining == 0)
+					{
+						$phpbb_notifications->delete_notifications(
+							'avathar.postlove.notification.type.postlove',
+							$notifications->get_item_id($notification_data)
+						);
+					}
 				break;
 			}
 		}

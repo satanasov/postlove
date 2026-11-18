@@ -1,25 +1,24 @@
 <?php
 /**
-*
-* Post Love extension for the phpBB Forum Software package.
-*
-* @copyright (c) 2014 Lucifer <http://www.anavaro.com>
-* @license GNU General Public License, version 2 (GPL-2.0)
-*
-*/
+ * Post Love extension for the phpBB Forum Software package.
+ *
+ * @copyright (c) 2014 Stanislav Atanasov
+ * @copyright (c) 2026 Avathar.be
+ * @license GNU General Public License, version 2 (GPL-2.0)
+ */
 
-namespace anavaro\postlove\migrations;
+namespace avathar\postlove\migrations;
 
 /**
-* Primary migration
+* Registers the ACP module and adds the postlove_author_like config entry.
 */
 
 class release_1_1_0 extends \phpbb\db\migration\migration
 {
-	static public function depends_on()
+	public static function depends_on()
 	{
 		return array(
-			'\anavaro\postlove\migrations\release_1_0_1',
+			'\avathar\postlove\migrations\release_1_0_1',
 		);
 	}
 
@@ -38,9 +37,9 @@ class release_1_1_0 extends \phpbb\db\migration\migration
 				'acp',
 				'ACP_POSTLOVE_GRP',
 				array(
-					'module_basename'	=> '\anavaro\postlove\acp\acp_postlove_module',
+					'module_basename'	=> '\avathar\postlove\acp\acp_postlove_module',
 					'module_mode'		=> array('main'),
-					'module_auth'        => 'ext_anavaro/postlove && acl_a_user',
+					'module_auth'        => 'ext_avathar/postlove && acl_a_user',
 				)
 			)),
 		);

@@ -1,23 +1,23 @@
 <?php
 /**
-*
-* Post Love extension for the phpBB Forum Software package.
-*
-* @copyright (c) 2018 v12mike
-* @license GNU General Public License, version 2 (GPL-2.0)
-*
-*/
-namespace anavaro\postlove\migrations;
+ * Post Love extension for the phpBB Forum Software package.
+ *
+ * @copyright (c) 2018 v12mike
+ * @copyright (c) 2026 Avathar.be
+ * @license GNU General Public License, version 2 (GPL-2.0)
+ */
+
+namespace avathar\postlove\migrations;
 
 /**
-* Primary migration
+* Adds the liked_user_id column (denormalized poster_id for query performance).
 */
-class release_2_0_0_add_liked_user_id extends \phpbb\db\migration\profilefield_base_migration
+class release_2_0_0_add_liked_user_id extends \phpbb\db\migration\migration
 {
-	static public function depends_on()
+	public static function depends_on()
 	{
 		return array(
-			'\anavaro\postlove\migrations\release_2_0_0_drop_timestamp',
+			'\avathar\postlove\migrations\release_2_0_0_drop_timestamp',
 		);
 	}
 
